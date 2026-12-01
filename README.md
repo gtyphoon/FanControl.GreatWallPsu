@@ -6,6 +6,8 @@
 
 > **非官方项目**，与长城电源、FanControl 作者均无关联。协议是自行逆向 + 实机验证得出的，见 [docs/protocol.md](docs/protocol.md)。
 
+同一个电源的**只读监控**版本（TrafficMonitor 插件）在姊妹项目：[GreatWall-PSU-TrafficMonitor](https://github.com/gtyphoon/GreatWall-PSU-TrafficMonitor)。
+
 ---
 
 ## 支持范围
