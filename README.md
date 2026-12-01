@@ -92,6 +92,36 @@ src/
 
 脚本会优先用 `src/sdk/`，找不到再试 `../../_fancontrol_sdk/app/`（原作者本地结构），都没有会直接报错提示。
 
+## Python 参考实现（`gwpsu.py`）
+
+仓库根目录的 `gwpsu.py` 是同一套协议的 Python 版，只用标准库 `ctypes`，不需要装任何依赖，Windows 上直接跑。想自己写脚本、或者想先在任何宿主之外验证设备通不通，用它最快。
+
+```bash
+python gwpsu.py                 # 打印一次完整状态
+python gwpsu.py --json          # 同样的数据，JSON 输出，方便被别的程序吃掉
+python gwpsu.py --watch 1       # 每秒刷新一次
+python gwpsu.py --rpm 1200      # 设目标转速（一次性写入，跨太大设备会丢弃）
+python gwpsu.py --mode eco      # 回自动曲线；--mode temp 切温控
+```
+
+作为库调用：
+
+```python
+from gwpsu import GreatWallPSU, find_device_path
+
+print(find_device_path())        # 找不到设备时返回 None
+
+with GreatWallPSU() as psu:      # 自动枚举 VID_04D8 / PID_003F 并打开
+    st = psu.read_status()       # dict：vin iin pin rpm v5 v12 v5sb v33 vm12 temp kwh raw
+    print(st['vin'], st['rpm'])
+    psu.set_fan_rpm(1200)
+    psu.set_mode('eco')
+```
+
+- 读失败返回 `None`，不会抛异常打断你的循环。
+- 库只暴露 `eco` / `temp` 两种模式；**清零累计电量的命令没有入口**，也不打算加。
+- 句柄关闭后手动设定自动失效，和 FanControl 插件的行为一致。
+
 ## 免责声明
 
 - 本项目**非官方**，与长城电源无关；逆向仅用于互操作，未分发官方程序的任何代码或资源。
