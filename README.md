@@ -5,6 +5,8 @@
 **适用机型：长城 GW-EPS750SC（额定 750 W，带 USB 监控线的版本）**。设备标识 VID `0x04D8` / PID `0x003F`，Product String `GreatWall HID Device`。
 
 > **非官方项目**，与长城电源、FanControl 作者均无关联。协议是自行逆向 + 实机验证得出的，见 [docs/protocol.md](docs/protocol.md)。
+<img width="369" height="462" alt="image" src="https://github.com/user-attachments/assets/cf0e09db-f852-4b29-8ca2-89a216ffaa40" />
+<img width="771" height="546" alt="image" src="https://github.com/user-attachments/assets/a44be3e6-6ac9-45d7-abb9-8290cebc0360" />
 
 同一个电源的**只读监控**版本（TrafficMonitor 插件）在姊妹项目：[GreatWall-PSU-TrafficMonitor](https://github.com/gtyphoon/GreatWall-PSU-TrafficMonitor)。
 
