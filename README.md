@@ -1,6 +1,8 @@
-# FanControl.GreatWallPsu
+# FanControl.GreatWallPsu — 长城 GW-EPS750SC 电源风扇控制插件（FanControl）
 
 让 [FanControl](https://github.com/Rem0o/FanControl.Releases) 接管**长城（Great Wall）GW-EPS750SC** 电源自带的风扇：走电源的 USB HID 监控口，读写它自己的控制通道，可以跟曲线走、也可以手动拖百分比。
+
+**适用机型：长城 GW-EPS750SC（额定 750 W，带 USB 监控线的版本）**。设备标识 VID `0x04D8` / PID `0x003F`，Product String `GreatWall HID Device`。
 
 > **非官方项目**，与长城电源、FanControl 作者均无关联。协议是自行逆向 + 实机验证得出的，见 [docs/protocol.md](docs/protocol.md)。
 
@@ -10,12 +12,21 @@
 
 | 项 | 值 |
 | --- | --- |
-| 电源型号 | 长城 GW-EPS750SC（带 USB 监控线的版本） |
+| 电源型号 | **长城 GW-EPS750SC**（750 W，带 USB 监控线的版本） |
 | 设备 ID | VID `0x04D8` / PID `0x003F`，Product String `GreatWall HID Device` |
+| 接口 | 厂商自定义 HID（UsagePage `0xFF00` / Usage `0x0001`），65 字节定长报文 |
 | FanControl | .NET 10 版与 .NET Framework 4.8 版均可（插件按 `netstandard2.0` 编译） |
 | 产物 | `FanControl.GreatWallPsu.dll` |
 
-其它长城型号如果也用同一颗 USB 监控芯片、同样 65 字节报文，理论上可以直接用，但**未经验证**；先用只读方式确认帧头 `00 AA 7E 81` 和字段是否合理再设转速。
+### 换了个型号还能用吗
+
+不确定的话按这个顺序确认，别直接设转速：
+
+1. 电源上有没有那根 USB 线，设备管理器里能不能看到 `GreatWall HID Device`；
+2. 用 `HidD_GetAttributes` 或设备属性确认 VID/PID 是 `04D8` / `003F`；
+3. 只发读帧 `00 AA 7E 82 00 00 00`，看回应是不是 `00 AA 7E 81` 开头、字段数量级对不对（比如 Vin 应该在 200~240、+12V 在 11.5~12.5）。
+
+三项都符合，说明协议大概率同源，可以试小步设转速（一次 ±200 rpm）；任一项不符就不要用。其它长城型号（包括无 USB 口的）**全部未经验证**。
 
 ## 功能
 
