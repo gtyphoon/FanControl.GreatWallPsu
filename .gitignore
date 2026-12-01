@@ -1,0 +1,22 @@
+# ---- 编译产物 ----
+src/bin/
+src/obj/
+*.dll
+*.pdb
+*.zip
+*.obj
+*.lib
+*.exp
+
+# ---- 本地 SDK / 测试宿主 ----
+# FanControl.Plugins.dll 是 FanControl 宿主的二进制，不随仓库分发。
+# 编译前请自行从 FanControl 安装目录把 FanControl.Plugins.dll 复制到 src/sdk/。
+src/sdk/*.dll
+
+# 冒烟测试工程依赖上述 SDK 二进制，且 .csproj 里是本地路径，故不发布
+test/
+
+# ---- 其它 ----
+*.user
+.vs/
+.vscode/

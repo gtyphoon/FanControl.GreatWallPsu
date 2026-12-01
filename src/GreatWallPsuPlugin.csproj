@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <!-- FanControl 的插件安装器要求文件名形如 FanControl.<名字>.dll，因此程序集名也保持一致 -->
+    <AssemblyName>FanControl.GreatWallPsu</AssemblyName>
+    <RootNamespace>GreatWallPsu</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Company>local</Company>
+    <Product>Great Wall GW-EPS750SC FanControl plugin</Product>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- FanControl.Plugins.dll 只做编译期引用，运行时由 FanControl 宿主提供。
+         查找顺序：-p:FanControlSdkDir=... > src\sdk\ > ..\..\_fancontrol_sdk\app\ -->
+    <FanControlSdkDir Condition="'$(FanControlSdkDir)'=='' and Exists('$(MSBuildProjectDirectory)\sdk\FanControl.Plugins.dll')">$(MSBuildProjectDirectory)\sdk\</FanControlSdkDir>
+    <FanControlSdkDir Condition="'$(FanControlSdkDir)'=='' and Exists('$(MSBuildProjectDirectory)\..\..\_fancontrol_sdk\app\FanControl.Plugins.dll')">$(MSBuildProjectDirectory)\..\..\_fancontrol_sdk\app\</FanControlSdkDir>
+    <FanControlSdkDir Condition="'$(FanControlSdkDir)'==''">$(MSBuildProjectDirectory)\sdk\</FanControlSdkDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="FanControl.Plugins">
+      <HintPath>$(FanControlSdkDir)FanControl.Plugins.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
